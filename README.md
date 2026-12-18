@@ -23,7 +23,20 @@ A lunar Monochrome, inspired by the stark clarity of the lunar landscapes, Prism
 
 ​License
 --------
-[![License: GPL-3.0](https://img.shields.io/badge/Licence-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
+<a href="https://www.prismo.net/"><img src="https://img.shields.io/badge/Live%20site-Open%20Prismo%20%E2%86%92-BDB2FF?style=flat" alt="Live site: open Prismo"></a><br>
+A lunar monochrome page with nothing to load but itself.
+
+<p>
+  <a href="https://github.com/Floydimus02/Prismo/stargazers"><img src="https://img.shields.io/github/stars/Floydimus02/Prismo?style=social" alt="GitHub stars"></a>
+  <a href="https://github.com/Floydimus02/Prismo/forks"><img src="https://img.shields.io/github/forks/Floydimus02/Prismo?style=social" alt="GitHub forks"></a>
+</p>
+
+<p>
+  <a href="https://github.com/Floydimus02/Prismo/commits/main"><img src="https://img.shields.io/github/last-commit/Floydimus02/Prismo?label=Updated&color=BDB2FF" alt="Last updated"></a>
+  <a href="https://github.com/Floydimus02/Prismo#function"><img src="https://img.shields.io/badge/Private-No%20tracker%2C%20no%20index-FFC6FF" alt="Private: no tracker, no index"></a>
+  <a href="https://www.gnu.org/licenses/gpl-3.0.html"><img src="https://img.shields.io/badge/Licence-GPL--3.0-9BF6FF" alt="Licence: GPL-3.0"></a>
+  <a href="https://github.com/Floydimus02/Prismo"><img src="https://img.shields.io/badge/Free-Open%20source-CAFFBF" alt="Free and open source"></a>
+</p>
 
 Copyright (C) 2026 Floydimus.
 
