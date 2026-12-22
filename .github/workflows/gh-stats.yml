@@ -1,0 +1,33 @@
+name: GitHub stats
+on:
+  schedule: [{cron: "43 19 * * *"}]   # 01:13 IST, nightly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-stats
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Write stats into index.html
+        env:
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          LOGIN: Floydimus02
+        run: node scripts/gh-stats.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html scripts/achievements.json 2>/dev/null || git add index.html
+          git diff --cached --quiet || git commit -m "Update GitHub stats"
+          git push
