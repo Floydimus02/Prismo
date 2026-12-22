@@ -112,7 +112,7 @@ function render(d) {
   };
 
   const ledger = [
-    ["Contributions", fmt(d.total), "in the last year"],
+    ["Contributions", fmt(d.total), "commits, pull requests, issues, reviews"],
     ["Repositories", d.repos, "own, none forked"],
     ["Stars", d.stars, "given by strangers"],
     ["Forks", d.forks, "taken home by others"],
@@ -124,9 +124,9 @@ function render(d) {
   ].map(([a, b, c]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd><dd class="n">${esc(c)}</dd>`).join("");
 
   return `          <div class="gh" id="foss-evidence">
-            <p class="gh-lede">FOSS contribution in the last year.</p>
-            <div class="heat-wrap" role="img" aria-label="Contribution calendar: ${fmt(d.total)} contributions in the last year, longest streak ${streak} days.">
-              <div class="heat-days"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span></span></div>
+            <p class="gh-lede">The last 12 months on GitHub.</p>
+            <div class="heat-wrap" role="img" aria-label="Contribution calendar: ${fmt(d.total)} contributions in the last 12 months, longest streak ${streak} days.">
+              <div class="heat-days"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div>
               ${months(0, "wide")}${months(Math.max(0, NW - NARROW), "narrow")}
               <div class="heat">${cells}</div>
             </div>
