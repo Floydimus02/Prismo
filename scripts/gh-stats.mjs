@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Floydimus. Credit term: see NOTICE.md
+
 // Writes the Lab tab's GitHub evidence (heat map + ledger) into index.html,
 // between <!-- gh-stats:start --> and <!-- gh-stats:end -->. No dependencies. Node 20+.
 //
