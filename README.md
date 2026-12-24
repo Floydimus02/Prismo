@@ -1,22 +1,22 @@
-Prismo
+butwhy.wtf
 ================
 
-<a href="https://www.prismo.net/"><img src="https://img.shields.io/badge/Live%20site-Open%20Prismo%20%E2%86%92-BDB2FF?style=flat" alt="Live site: open Prismo"></a><br>
+<a href="https://butwhy.wtf/"><img src="https://img.shields.io/badge/Live%20site-Open%20butwhy.wtf%20%E2%86%92-BDB2FF?style=flat" alt="Live site: open butwhy.wtf"></a><br>
 A lunar monochrome page with nothing to load but itself.
 
 <p>
-  <a href="https://github.com/Floydimus02/Prismo/stargazers"><img src="https://img.shields.io/github/stars/Floydimus02/Prismo?style=social" alt="GitHub stars"></a>
-  <a href="https://github.com/Floydimus02/Prismo/forks"><img src="https://img.shields.io/github/forks/Floydimus02/Prismo?style=social" alt="GitHub forks"></a>
+  <a href="https://github.com/Floydimus02/butwhy.wtf/stargazers"><img src="https://img.shields.io/github/stars/Floydimus02/butwhy.wtf?style=social" alt="GitHub stars"></a>
+  <a href="https://github.com/Floydimus02/butwhy.wtf/forks"><img src="https://img.shields.io/github/forks/Floydimus02/butwhy.wtf?style=social" alt="GitHub forks"></a>
 </p>
 
 <p>
-  <a href="https://github.com/Floydimus02/Prismo/commits/main"><img src="https://img.shields.io/github/last-commit/Floydimus02/Prismo?label=Updated&color=BDB2FF" alt="Last updated"></a>
-  <a href="https://github.com/Floydimus02/Prismo#function"><img src="https://img.shields.io/badge/Private-No%20tracker%2C%20no%20index-FFC6FF" alt="Private: no tracker, no index"></a>
+  <a href="https://github.com/Floydimus02/butwhy.wtf/commits/main"><img src="https://img.shields.io/github/last-commit/Floydimus02/butwhy.wtf?label=Updated&color=BDB2FF" alt="Last updated"></a>
+  <a href="https://github.com/Floydimus02/butwhy.wtf#function"><img src="https://img.shields.io/badge/Private-No%20tracker%2C%20no%20index-FFC6FF" alt="Private: no tracker, no index"></a>
   <a href="https://www.gnu.org/licenses/agpl-3.0.html"><img src="https://img.shields.io/badge/Licence-AGPL--3.0-9BF6FF" alt="Licence: AGPL-3.0"></a>
-  <a href="https://github.com/Floydimus02/Prismo"><img src="https://img.shields.io/badge/Free-Open%20source-CAFFBF" alt="Free and open source"></a>
+  <a href="https://github.com/Floydimus02/butwhy.wtf"><img src="https://img.shields.io/badge/Free-Open%20source-CAFFBF" alt="Free and open source"></a>
 </p>
 
-A lunar Monochrome, inspired by the stark clarity of the lunar landscapes, Prismo is a minimalist, high-contrast personal branding page designed for those who prioritise digital sovereignty, simplicity, and the index style aesthetic of the early internet, rejecting modern web bloat—function over form.
+A lunar Monochrome, inspired by the stark clarity of the lunar landscapes, butwhy.wtf is a minimalist, high-contrast personal branding page designed for those who prioritise digital sovereignty, simplicity, and the index style aesthetic of the early internet, rejecting modern web bloat—function over form.
 
 ​Function
 ---------
@@ -41,7 +41,7 @@ A lunar Monochrome, inspired by the stark clarity of the lunar landscapes, Prism
 
 | Who | What they did | Licence of their work |
 |---|---|---|
-| [Floydimus](https://www.prismo.net/) | Design, writing, code and artwork | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) for code, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) for writing and artwork |
+| [Floydimus](https://butwhy.wtf/) | Design, writing, code and artwork | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) for code, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) for writing and artwork |
 
 ### Built with
 
@@ -67,17 +67,17 @@ A lunar Monochrome, inspired by the stark clarity of the lunar landscapes, Prism
 
 [![Licence: AGPL-3.0](https://img.shields.io/badge/Licence-AGPL--3.0-9BF6FF)](https://www.gnu.org/licenses/agpl-3.0.html)
 
-Copyright (C) 2026 [Floydimus](https://www.prismo.net/).
+Copyright (C) 2026 [Floydimus](https://butwhy.wtf/).
 
-**You can** use, study, change, share and sell Prismo.
+**You can** use, study, change, share and sell butwhy.wtf.
 
 **You must**, if you share it or host a modified version for others:
 
 - offer the full source under the same licence
-- keep the credit to Floydimus in the code and the app
+- keep the credit to [Floydimus](https://butwhy.wtf/) in the code and the app
 - say what you changed
 
-**Writing and artwork:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit Floydimus and share adaptations the same way.
+**Writing and artwork:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit [Floydimus](https://butwhy.wtf/) and share adaptations the same way.
 
 **Third-party parts** keep their own licences, listed under [Credits](#credits).
 

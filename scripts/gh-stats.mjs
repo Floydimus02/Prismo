@@ -30,7 +30,7 @@ async function gql(query, variables) {
   if (!token) throw new Error("GITHUB_TOKEN is not set. Use --sample for a preview.");
   const r = await fetch("https://api.github.com/graphql", {
     method: "POST",
-    headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json", "User-Agent": "prismo-gh-stats" },
+    headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json", "User-Agent": "butwhy-gh-stats" },
     body: JSON.stringify({ query, variables }),
   });
   const j = await r.json();
@@ -42,7 +42,7 @@ async function gql(query, variables) {
 // If that fails, reuse the last good count (scripts/achievements.json).
 async function achievementCount() {
   try {
-    const r = await fetch(`https://github.com/${LOGIN}?tab=achievements`, { headers: { "User-Agent": "Mozilla/5.0 (prismo-gh-stats)", Accept: "text/html" } });
+    const r = await fetch(`https://github.com/${LOGIN}?tab=achievements`, { headers: { "User-Agent": "Mozilla/5.0 (butwhy-gh-stats)", Accept: "text/html" } });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const names = new Set([...(await r.text()).matchAll(/alt="Achievement: ([^"]+)"/g)].map((m) => m[1].trim()));
     if (!names.size) throw new Error("none found on the page");
