@@ -19,11 +19,8 @@ const PAGE = join(ROOT, "index.html");
 const ACH_CACHE = join(ROOT, "scripts", "achievements.json");
 const LOGIN = process.env.LOGIN || "Floydimus02";
 const SAMPLE = process.argv.includes("--sample");
-const NARROW = 26; // phones show the last 26 weeks
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const ROMAN = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
-const roman = (n) => ROMAN.reduce((s, [v, l]) => { while (n >= v) { s += l; n -= v; } return s; }, "");
 const fmt = (n) => Number(n).toLocaleString("en-GB");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -58,7 +55,7 @@ async function achievementCount() {
 }
 
 async function live() {
-  const { user } = await gql(`query($login:String!){user(login:$login){createdAt
+  const { user } = await gql(`query($login:String!){user(login:$login){
     followers{totalCount} starredRepositories{totalCount}
     repositories(ownerAffiliations:OWNER,isFork:false,first:100){totalCount nodes{stargazerCount forkCount}}
     contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}`, { login: LOGIN });
@@ -72,7 +69,6 @@ async function live() {
     starred: user.starredRepositories.totalCount,
     followers: user.followers.totalCount,
     achievements: await achievementCount(),
-    since: new Date(user.createdAt).getUTCFullYear(),
   };
 }
 
@@ -83,7 +79,7 @@ function sample() {
     const d = new Date(end); d.setUTCDate(d.getUTCDate() - i);
     days.push({ date: d.toISOString().slice(0, 10), count: rnd() < 0.45 ? 0 : Math.round(rnd() * 8) });
   }
-  return { days, total: days.reduce((a, d) => a + d.count, 0), repos: 23, stars: 58, forks: 15, starred: 214, followers: 128, achievements: 4, since: 2018 };
+  return { days, total: days.reduce((a, d) => a + d.count, 0), repos: 23, stars: 58, forks: 15, starred: 214, followers: 128, achievements: 4 };
 }
 
 // ------------------------------------------------------------------ markup
@@ -99,19 +95,18 @@ function render(d) {
   for (const x of days) { run = x.count ? run + 1 : 0; streak = Math.max(streak, run); }
 
   const label = (iso) => { const t = new Date(iso + "T00:00:00Z"); return `${DAYS[t.getUTCDay()]} ${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`; };
-  const cells = weeks.map((wk, wi) => wk.map((x) =>
-    `<i${wi < NW - NARROW ? ' class="o"' : ""} data-l="${lvl(x.count)}" data-d="${label(x.date)}" data-c="${x.count}"></i>`).join("")).join("");
+  const cells = weeks.map((wk) => wk.map((x) =>
+    `<i data-l="${lvl(x.count)}" data-d="${label(x.date)}" data-c="${x.count}"></i>`).join("")).join("");
 
-  const months = (from, cls) => {
+  const months = () => {
     let marks = [], last = -1;
-    for (let wi = from; wi < NW; wi++) {
+    for (let wi = 0; wi < NW; wi++) {
       const m = Number(weeks[wi][0].date.slice(5, 7)) - 1;
-      if (m !== last && wi < NW - 2) marks.push([wi - from + 1, MONTHS[m]]);
+      if (m !== last && wi < NW - 2) marks.push([wi + 1, MONTHS[m]]);
       last = m;
     }
     marks = marks.filter((mk, i) => i + 1 === marks.length || marks[i + 1][0] - mk[0] >= 3); // no collisions
-    const cols = cls === "wide" ? ` style="grid-template-columns:repeat(${NW},minmax(0,1fr))"` : "";
-    return `<div class="heat-months ${cls}"${cols}>${marks.map(([c, t]) => `<span style="grid-column:${c}">${t}</span>`).join("")}</div>`;
+    return `<div class="heat-months" style="grid-template-columns:repeat(${NW},minmax(0,1fr))">${marks.map(([c, t]) => `<span style="grid-column:${c}">${t}</span>`).join("")}</div>`;
   };
 
   const ledger = [
@@ -123,15 +118,17 @@ function render(d) {
     ["Followers", d.followers, "fellow observers"],
     ...(d.achievements ? [["Achievements", d.achievements, "earned on GitHub"]] : []),
     ["Longest streak", streak, "days without a day off"],
-    ["On GitHub since", roman(d.since), "and still curious"],
+    ["Experimenting in the lab since", "MMX", "and still curious"],
   ].map(([a, b, c]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd><dd class="n">${esc(c)}</dd>`).join("");
 
   return `          <div class="gh" id="foss-evidence">
-            <p class="gh-lede">The last 12 months on GitHub.</p>
+            <p class="gh-lede">The last 12 months in the lab.</p>
             <div class="heat-wrap" role="img" aria-label="Contribution calendar: ${fmt(d.total)} contributions in the last 12 months, longest streak ${streak} days.">
               <div class="heat-days"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div>
-              ${months(0, "wide")}${months(Math.max(0, NW - NARROW), "narrow")}
-              <div class="heat">${cells}</div>
+              <div class="heat-scroll" style="--weeks:${NW}">
+                ${months()}
+                <div class="heat">${cells}</div>
+              </div>
             </div>
             <div class="heat-foot"><span class="heat-read" aria-live="polite">Total fun time. Hover or tap a square.</span><span class="heat-key">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span></div>
             <div class="ledger-more"><dl class="ledger">${ledger}</dl></div>
